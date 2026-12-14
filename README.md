@@ -1,3 +1,5 @@
+<p align="center"><img src="logo.webp" alt="Pass the Pigs scorer" width="480"></p>
+
 # Pass the Pigs scorer
 
 A tap-to-score scoreboard for the Pass the Pigs dice game, built to fit on one phone screen.
