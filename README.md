@@ -5,7 +5,7 @@ A tap-to-score scoreboard for the Pass the Pigs dice game, built to fit on one p
 **Live:** https://roboza.github.io/pass-the-pigs/
 
 ## How to use
-1. Add the players and set the target score (default 100).
+1. Add the players, use the ▲ ▼ arrows to set the playing order, and set the target score (default 100).
 2. After each throw, tap where Pig 1 landed, then where Pig 2 landed. The roll is scored automatically.
 3. Tap **Bank & pass** to keep your turn points, or **Makin' Bacon** if the pigs touched.
 4. **Undo** reverses the last action. The game is saved in the browser, so a reload carries on.

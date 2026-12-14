@@ -49,13 +49,14 @@ header button{background:#fff;border-color:#fff;color:var(--red);padding:0 14px;
 .prow{display:flex;gap:8px;margin:8px 0}
 .prow input{flex:1}
 .prow button{width:44px;flex:none}
+.prow button:disabled{opacity:.3;cursor:default}
 .btn-main{background:var(--deep);border-color:var(--deep);color:#fff;font-weight:800;padding:0 20px;font-size:18px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:12px}
 .hint{color:var(--mute);font-size:14px}
 </style>
 <section id="setup" class="wrap" hidden>
   <h2>Who's playing?</h2>
-  <p class="hint">Add two or more players. First to the target score wins.</p>
+  <p class="hint">Add two or more players and use the arrows to set the playing order. First to the target score wins.</p>
   <div id="plist"></div>
   <div class="row">
     <button id="addP" type="button" style="padding:0 16px">+ Add player</button>
@@ -198,7 +199,7 @@ function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d){
 function snap(){hist.push(JSON.stringify(S));if(hist.length>200)hist.shift()}
 
 function renderSetup(){
-  $('plist').innerHTML=draft.map((n,i)=>`<div class="prow"><input data-i="${i}" value="${esc(n)}" aria-label="Player ${i+1} name"><button type="button" data-del="${i}" aria-label="Remove player">✕</button></div>`).join('');
+  $('plist').innerHTML=draft.map((n,i)=>`<div class="prow"><input data-i="${i}" value="${esc(n)}" aria-label="Player ${i+1} name"><button type="button" data-mv="${i}" data-d="-1" aria-label="Move up"${i?'':' disabled'}>▲</button><button type="button" data-mv="${i}" data-d="1" aria-label="Move down"${i<draft.length-1?'':' disabled'}>▼</button><button type="button" data-del="${i}" aria-label="Remove player">✕</button></div>`).join('');
 }
 function startGame(){
   const names=draft.map(s=>s.trim()).filter(Boolean);
@@ -278,7 +279,7 @@ $('bankBtn').onclick=bank;$('baconBtn').onclick=bacon;$('undoBtn').onclick=undo;
 $('newBtn').onclick=()=>{if(S){draft=S.players.map(x=>x.name);$('target').value=S.target}S=null;hist=[];save();show()};
 $('againBtn').onclick=()=>{if(S){draft=S.players.map(x=>x.name);$('target').value=S.target;startGame()}else{$('win').hidden=true;show()}};
 $('plist').addEventListener('input',e=>{if(e.target.dataset.i!=null){draft[+e.target.dataset.i]=e.target.value;save()}});
-$('plist').addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d&&draft.length>1){draft.splice(+d.dataset.del,1);renderSetup();save()}});
+$('plist').addEventListener('click',e=>{const m=e.target.closest('[data-mv]');if(m){const i=+m.dataset.mv,j=i+(+m.dataset.d);if(j>=0&&j<draft.length){[draft[i],draft[j]]=[draft[j],draft[i]];renderSetup();save();$('plist').querySelectorAll(`[data-mv="${j}"][data-d="${m.dataset.d}"]`)[0]?.focus()}return}const d=e.target.closest('[data-del]');if(d&&draft.length>1){draft.splice(+d.dataset.del,1);renderSetup();save()}});
 $('addP').onclick=()=>{draft.push('Player '+(draft.length+1));renderSetup();save();const ins=$('plist').querySelectorAll('input');ins[ins.length-1].select()};
 $('startBtn').onclick=startGame;
 
