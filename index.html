@@ -149,6 +149,21 @@ header button{background:#fff;border-color:#fff;color:var(--red);padding:0 14px;
 <div class="win" id="win" hidden><div><h2 id="winTxt"></h2><p id="winSub" class="hint"></p><button class="btn-main" id="againBtn" type="button">Play again</button></div></div>
 
 <style>
+footer{background:var(--navy);color:#dcefff;padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:14px;line-height:1.5}
+footer .wrap{display:flex;flex-direction:column;gap:10px}
+footer a{color:#fff}
+.bmc{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:#ffdd00;color:#10233a;font-weight:900;text-decoration:none;border-radius:999px;padding:10px 18px;min-height:44px;font-size:16px}
+.bmc:focus-visible{outline:3px solid #fff;outline-offset:2px}
+footer p{margin:0;max-width:70ch}
+</style>
+<footer><div class="wrap">
+  <a class="bmc" href="https://buymeacoffee.com/roboza" target="_blank" rel="noopener">☕ Buy me a coffee</a>
+  <p>Unofficial, fan-made scorer by Robert Oswald. Not affiliated with or endorsed by Winning Moves.</p>
+  <p>Pass the Pigs® was created by David Moffat (first published as Pig Mania in 1977) and is a registered trademark of Winning Moves Inc. Get the real game to play along.</p>
+  <p>Code released under the <a href="https://github.com/roboza/pass-the-pigs/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a> · <a href="https://github.com/roboza/pass-the-pigs" target="_blank" rel="noopener">Source on GitHub</a></p>
+</div></footer>
+
+<style>
 header{padding:max(6px,env(safe-area-inset-top)) 0 6px}header h1{font-size:24px}
 #game{padding:0 10px 40px}
 #play{display:flex;flex-direction:column;gap:6px;height:calc(100dvh - var(--hh,60px));min-height:520px;padding:8px 0 calc(8px + env(safe-area-inset-bottom))}

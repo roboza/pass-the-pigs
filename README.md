@@ -22,3 +22,12 @@ A tap-to-score scoreboard for the Pass the Pigs dice game, built to fit on one p
 | Makin' Bacon (pigs touching) | game score back to zero |
 
 It's a single self-contained `index.html` with no build step. Pig artwork is generated and embedded in the page.
+
+## Credits
+Pass the Pigs® was created by David Moffat and first published in 1977 as *Pig Mania*. It is a registered trademark of Winning Moves Inc. This is an unofficial, fan-made scoring aid and is not affiliated with or endorsed by Winning Moves. To play, you'll need the real game.
+
+## Support
+If you find this useful, you can [buy me a coffee](https://buymeacoffee.com/roboza) ☕
+
+## License
+The code in this repository is released under the [MIT License](LICENSE). The licence covers this project's code and artwork only. It doesn't grant any rights to the Pass the Pigs name or trademark.
